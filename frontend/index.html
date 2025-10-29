@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">👥</div>
+                <div class="logo-text">UserHub</div>
+            </div>
+            <nav>
+                <div class="nav-item active" onclick="showSection('users')">
+                    📊 Dashboard
+                </div>
+                <div class="nav-item" onclick="showSection('create')">
+                    ➕ Add User
+                </div>
+                <div class="nav-item" onclick="showSection('update')">
+                    ✏️ Edit User
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 class="page-title">User Management</h1>
+                    <p class="page-subtitle">Manage all users and perform CRUD operations</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-value" id="totalUsers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Sessions</div>
+                    <div class="stat-value">12</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">New Today</div>
+                    <div class="stat-value">3</div>
+                </div>
+            </div>
+
+            <!-- Create User Section -->
+            <div class="card" id="createSection">
+                <div class="card-header">
+                    <h2 class="card-title">Create New User</h2>
+                </div>
+                <div id="createAlert" class="alert"></div>
+                <form id="createForm">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-input" id="createEmail" placeholder="user@example.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" id="createName" placeholder="John Doe">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </form>
+            </div>
+
+            <!-- Users List Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All Users</h2>
+                    <button onclick="loadUsers()" class="btn btn-secondary">🔄 Refresh</button>
+                </div>
+                <div id="usersContainer">
+                    <div class="loading">Loading users...</div>
+                </div>
+            </div>
+
+            <!-- Update User Section -->
+            <div class="card" id="updateSection" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">Update User Information</h2>
+                </div>
+                <div id="updateAlert" class="alert"></div>
+                <form id="updateForm">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-input" id="updateEmail" placeholder="user@example.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label">New Name *</label>
+                            <input type="text" class="form-input" id="updateName" placeholder="Updated Name" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Update User</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
